@@ -1,13 +1,16 @@
 @startuml
+allow_mixing
+
 package Model <<Pattern>> {
 	interface Resource <<Composition>> {
 		Schema: [Schema.org, custom]
 		Version: [SHA512]
 	}
-	Diary .up.|> Resource
-	Diary *-- JournalEntry
-	class JournalEntry {
-		id: "http://schema.org/Diary"
+	class "Diary" as DiaryChild {
+		"@id": "http://schema.org/Diary"
 	}
+	class Diary <<Composition>>
+	Diary .up.|> Resource
+	Diary *-- DiaryChild
 }
 @enduml
