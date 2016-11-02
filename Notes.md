@@ -130,6 +130,8 @@ Filtering/Sorting is the job of client-side Javascript.
 The  Model-View-Controller pattern is useful to help explain the
 components of our system and how they interact with each other.
 
+![MVC](https://github.com/sdaros/yass/wiki/res/MVC.png)
+
 #### Model
 
 ![Model](https://github.com/sdaros/yass/wiki/res/Model.png)
