@@ -22,6 +22,18 @@ example:
   to your design agency and their version of Microsoft-Office for 
   Mac OSX isn't compatible with your document.
 ```
+
+## Identify Objectives
+
+```yaml
+id: OBJ01
+text:
+  The solution should incorporate easily in users' existing workflow.
+alt-text:
+example:
+  If users just want to be able to make their spreadsheet files 
+  self-descriptive, than let them do just that.
+```
 ## Solution (System idea)
 
 Establish a *technique* and provide a *tool* to assist the user to 
@@ -95,7 +107,7 @@ text:
 concern:
   - Interoperability
   - Ease-of-Contribution
-  - Transperancy
+  - Transparency
 ```
 
 ## Objectives
@@ -223,7 +235,7 @@ to keep track of content, and its possible representations)
 
 - Let me just sshfs mount the directory from my server so that I can
 edit the `.yaml` files myself. The server can then deal with the 
-complexity of mounting the underlyings persitence layer (be it a
+complexity of mounting the underlying persitence layer (be it a
 database or simply ipfs) via FUSE as a directory.
 
 - I think a nice constraint would be to be able to show a screenshot
