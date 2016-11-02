@@ -134,6 +134,14 @@ components of our system and how they interact with each other.
 
 #### Model
 
+A *model* can be conveyed, in its simpliest form, as a collection of
+*resources* in a self-descriptive yaml file. A resource can be
+formally defined in an external schema (such as http://schema.org/Map)
+or simply ad-hoc by the user. The mechanisms of how the model is 
+stored can be safely abstracted from the user (similar to how ORMs 
+in most popular Web-Frameworks function). The following example
+illustrates how this would look:
+
 ![Model](https://github.com/sdaros/yass/wiki/res/Model.png)
 
 ### Behavioural

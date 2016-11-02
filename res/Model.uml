@@ -1,16 +1,49 @@
 @startuml
 allow_mixing
+skinparam packageStyle rect
 
-package Model <<Pattern>> {
-	interface Resource <<Composition>> {
+package Model <<Component>> {
+	interface Resource <<Collection>> {
 		Schema: [Schema.org, custom]
 		Version: [SHA512]
 	}
 	class "Diary" as DiaryChild {
 		"@id": "http://schema.org/Diary"
 	}
-	class Diary <<Composition>>
+	class Diary <<Collection>>
 	Diary .up.|> Resource
 	Diary *-- DiaryChild
 }
+
+interface Persistence {
+	driver: ODBC | fd
+}
+package MariaDB <<database>> {
+}
+package "Diary.yaml" <<artifact>> {
+
+}
+DiaryChild -left- Persistence
+Persistence -left- MariaDB
+Persistence -- "Diary.yaml"
+
+interface Yaml
+DiaryChild -right- Yaml
+note right of Yaml
+	The user thinks that he/she is simply
+	editing a YAML file on disk:
+	
+	$ cat Diary.yaml
+
+	"@context":
+	  "Date": "http://schema.org/Date"
+	  "Text": "http://schema.org/Markdown"
+	<i>---</i>
+	Date: Mi, 02 Nov 2016 17:55:29 +0100
+	Text: | # Markdown 
+	  Today was a *really* interesting day.
+	  
+	  I wrote my first hello-world in Haskell!
+end note
+
 @enduml
