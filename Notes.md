@@ -127,6 +127,13 @@ Filtering/Sorting is the job of client-side Javascript.
 
 ### Structural
 
+The  Model-View-Controller pattern is useful to help explain the
+components of our system and how they interact with each other.
+
+#### Model
+
+![Model](https://github.com/sdaros/yass/wiki/res/Model.png)
+
 ### Behavioural
 
 #### Technique
