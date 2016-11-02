@@ -1,0 +1,37 @@
+@startuml
+allow_mixing
+
+component Predictor
+component Queue
+component Cache
+component LoadBalancer
+component Storage
+
+class Resource {
+	Syntax: JSON-LD
+}
+class SemanticMapper {
+	Scrape(): Resource
+}
+class Persistor
+class Presentation <<Abstract>> {
+	Structure: [HTML, YAML]
+	Style: CSS
+}
+class PresentationCreate
+class PresentationRead
+class PresentationUpdate
+class PresentationDelete
+
+actor User
+
+PresentationCreate -down|> Presentation
+PresentationRead -down|> Presentation
+PresentationUpdate -down|> Presentation
+PresentationDelete -up|> Presentation
+SemanticMapper -- Resource
+Resource -- Persistor
+Persistor -- Storage
+Persistor -- Queue
+
+@enduml

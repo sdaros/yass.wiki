@@ -1,0 +1,17 @@
+@startuml
+package Controller <<Pattern>> {
+	interface Mapper {
+		FileHandle: [*.yaml]
+	}
+	note right of Mapper: output supports paging
+
+	class RelationalMapper {
+		driver: pdosql
+	}
+	class DocumentMapper {
+		driver: mongo
+	}
+	Mapper <|.. RelationalMapper
+	Mapper <|.. DocumentMapper
+}
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+package Model <<Pattern>> {
+	interface Resource <<Composition>> {
+		Schema: [Schema.org, custom]
+		Version: [SHA512]
+	}
+	Diary .up.|> Resource
+	Diary *-- JournalEntry
+	class JournalEntry {
+		id: "http://schema.org/Diary"
+	}
+}
+@enduml
