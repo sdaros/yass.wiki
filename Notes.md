@@ -5,7 +5,7 @@
 ## State the Problem
 
 ```yaml
-id: PROB01
+id: PRB01
 text:
   It is difficult to insert structured data into plain text
   in a way that can be easily understood by, and shared with, others.
@@ -22,7 +22,6 @@ example:
   to your design agency and their version of Microsoft-Office for 
   Mac OSX isn't compatible with your document.
 ```
-
 ## Identify Objectives
 
 ```yaml
@@ -39,38 +38,6 @@ example:
 Establish a *technique* and provide a *tool* to assist the user to 
 easily and intuitively *CRUD* structured data in plain text.
 
-**Assumption**
-
-- fixed-width terminal restriction
-- The team is geographically distributed, and operates within a 
-heterogenous software environment. If everyone is using Microsoft
-Windows and Word then the problem is probably a non-starter.
-- Best use case is to support ad-hoc processes whose data requirements
-are uncertain and frequently changing.
-
-### LEAS
-
-#### L
-
-- eine Philosophie (Transparenz, Interoperabilität, Offenheit) von
-Open-Source Community und UNIX stark geprägt. Eine Design-Auge für
-einfache, minimalistische Lösungen.
-
-- Eine stark geprägte interesse an Modellierung, Systemstheorie,
-Softwareentwicklung. 
-
-
-#### E
-
-- damit der Nutzer nicht gezwungen ist ein neues Spreadsheet zu 
-öffnen, wenn er nur ein paar Daten in seinem Bericht einfügen
-möchte.
-
-#### A
-
-
-### SALE
-
 ### Ideal solution
 
 The User wants to track completion on a project they are working on.
@@ -80,10 +47,20 @@ with the correct schema. The computer than visually presents the data
 to her in an optimal way, allowing her to seemlessly understand the
 data.
 
+
+**Assumption**
+
+- fixed-width terminal restriction
+- The team is geographically distributed, and operates within a 
+heterogenous software environment. If everyone is using Microsoft
+Windows and Word then the problem is probably a non-starter.
+- Best use case is to support ad-hoc processes whose data requirements
+are uncertain and frequently changing.
+
 ## Stakeholders
 
 ```yaml
-id: STKH01
+id: STK01
 text: 
   Power-User
 concern:
@@ -92,7 +69,7 @@ concern:
 priority:
   High
 ---
-id: STKH02
+id: STK02
 text:
   Developers
 concern:
@@ -101,7 +78,7 @@ concern:
 priority:
   High
 ---
-id: STKH03
+id: STK03
 text:
   FLOSS Community
 concern:
@@ -202,145 +179,126 @@ The *R* stands for *Read/View* and it allows us to see the data.
 - HTML forms for the structured data when the user is viewing with a 
 web browser (with auto-completion features)
 
-# IDEAS
-
-- we should be able to query yaml documents on the commandline using
-SPARQL syntax like this:
-  - cat journal.yaml | yass select $start_time, $end_time \
-    | yass select *, work_duration AS ($end_time - $start_time)
-
-- bachelor thesis to answer the question: What is the best way of 
-representing 'tags' (linked-data) in yaml.
-
-- 3 different modes: Edit mode, Explorer mode, Evaluator mode
-
-- the importance of AOSS book to reuse common patterns since our tool
-will be really similar to a MVC-based framework.
-  - I guess if we look at the tool as an MVC than we can say that a
-  "context-suitable interface" is simply the "View" and the "Model",
-  which is based on the inputted structured data, is stored on some
-  persistance layer (we don't really have to care, how or where).
-
-- I guess we are kind of like a rapid software prototyping tool for
-developers and data analysts. The analyst can use our tool to define
-what data needs to be captured and how it should roughly be displayed
-before hard-coding the software.
-
-- I guess one could say we sit at the intersection of spreadsheets and
-full blown software. We could to some extent make it easier to program
-something "real" from our implementation.
-
-- think of it as npm for ui-elements (using semantic web technology
-to keep track of content, and its possible representations)
-
-- Let me just sshfs mount the directory from my server so that I can
-edit the `.yaml` files myself. The server can then deal with the 
-complexity of mounting the underlying persitence layer (be it a
-database or simply ipfs) via FUSE as a directory.
-
-- I think a nice constraint would be to be able to show a screenshot
-video in less than a minute as the user builds a new "application"
-by importing a date from our version of "npm"
-
-- filtering yaml data in the following way would be very nice
-
-- YANG 1.1 data modelling language
-
-- [schema/vocabulary search engine](http://metadataregistry.org) works
-quite well
-  - links to further explore: 
-     - https://www.w3.org/TR/dwbp/#basicExample
-     - https://www.w3.org/TR/2015/REC-tabular-data-model-20151217
-
-- ui client side maybe in electron implementieren?
-
-- coreos documentation for possible implemenation
-  - https://coreos.com/fleet/docs/latest/deployment-and-configuration.html
-  - https://coreos.com/docs/launching-containers/launching/getting-started-with-systemd
-  - https://coreos.com/fleet/docs/latest/launching-containers-fleet.html
-  - https://coreos.com/fleet/docs/latest/unit-files-and-scheduling.html
-  - https://coreos.com/blog/coreos-clustering-with-vagrant/
-  - https://coreos.com/os/docs/latest/booting-on-vagrant.html
-
-- jupyterlab and phosphorjs seem promising
-  - yass as an extension for jupyterlab would be the best I think
-
-- Microsoft Concept Graph
-
-- Endless scroll for paging would be cool
-
-#### Useful reads
-
-- aosa-v1 Riak and Erlang/OTP chapter
-
-- 500L web spreadsheet for good frameworks we could use
-
-- Localisation of numbers?
-
-- [Django SQL Explorer](http://github.com/groveco/django-sql-explorer)
-
-- Do filtering/sorting from tables javascript side. This will reduce
-the complexity in our codebase and allow us to keep things simple.
-
-- it would be cool to have following URI structure for multiple graphs
-  (in evaluate mode)
-
-```
-cip.li/yas/evaluate/prod/todo/
-
-```
-
-- Erik recommended using AngularJS. It's probably a good choice.
-I don't know, maybe too heavyweight.
-
-- Yaml Invoice Example (from the specification):
+## Requirements
 
 ```yaml
---- !<tag:clarkevans.com,2002:invoice>
-invoice: 34843
-date   : 2001-01-23
-bill-to: &id001
-    given  : Chris
-    family : Dumars
-    address:
-        lines: |
-            458 Walkman Dr.
-            Suite #292
-        city    : Royal Oak
-        state   : MI
-        postal  : 48046
-ship-to: *id001
-product:
-    - sku         : BL394D
-      quantity    : 4
-      description : Basketball
-      price       : 450.00
-    - sku         : BL4438H
-      quantity    : 1
-      description : Super Hoop
-      price       : 2392.00
-tax  : 251.42
-total: 4443.52
-comments:
-    Late afternoon is best.
-    Backup contact is Nancy
-    Billsmer @ 338-4338.
-```
+id: REQ01
+type: 09a-functional
+description: |
+  The user *can* easily query a resource-collection 
+use-case:
+rationale:
+  Our system would be of limited use without they functionality.
+originator: [STK01]  
+solutions:
+  - id: REQ01-SOL01
+    description: |
+      We should be able to query yaml documents on the command line
+      using SPARQL syntax like this:
+      <code>
+      $ cat journal.yaml | yass -select $start_time, $end_time \
+        | yass -select *, $work_duration AS ($end_time - $start_time)
+      </code>
+fit-criterion:
+customer-satisfaction:
+customer-disatisfaction:
+priority:
+conflicts:
+---
+id: REQ02
+type: 11-usability
+description: |
+  The web UI should be seperated into distinct modes. This should
+  provide a sort of "functional namespace" similar to vim modes.
+use-case:
+rationale:
+  This will give the user a better "overview" of the functionality of
+  the app.
+originator: [STK01]  
+solutions:
+  - id: REQ02-SOL01
+    description: |
+      have 3 different modes: Edit mode, Explorer mode, Evaluator mode
+fit-criterion:
+customer-satisfaction:
+customer-disatisfaction:
+priority:
+conflicts:
+---
+id: REQ03
+type: 10-look-and-feel
+description: |
+  The user should always be able to interact with a "context-suitable"
+  interface.
+use-case:
+rationale:
+  This will allow the user to be more efficient while using our tool.
+originator: [STK01]  
+solutions:
+fit-criterion:
+customer-satisfaction:
+customer-disatisfaction:
+priority:
+conflicts:
+---
+id: REQ04
+type: 11-usability
+description: |
+  The user should be able to easily discover where a 
+  resource-collection is located.
+use-case:
+rationale:
+  Resource-collection should be easy to find.
+originator: [STK01]  
+solutions:
+  - id: REQ04-SOL01
+    description: |
+      A clean URI structure will allow the user to navigate and browse
+      through multiple resource-collections. An example could look
+      like this: `http://cip.li/yass/Diary`
+fit-criterion:
+customer-satisfaction:
+customer-disatisfaction:
+priority:
+conflicts:
+---
+id: REQ05
+type: 11-usability
+description: |
+  A power user should be able to directly edit a resource-collection.
+use-case:
+rationale:
+  We want to lower the barrier to entry as much as possible.
+originator: [STK01, STK02, STK03]  
+solutions:
+  - id: REQ05-SOL01
+    description: |
+      The user should be able sshfs mount the server directory so that 
+      he/she canedit the `.yaml` files directly. The server can then 
+      deal with the complexity of mounting the underlying persitence 
+      layer (be it a database or simply ipfs) via FUSE.
+fit-criterion:
+customer-satisfaction:
+customer-disatisfaction:
+priority:
+conflicts:
 
+```
 # Terminology
 
 ```yaml
+# using ADEPT methodology
 structured data:
-  definition: 
-    data that has a well defined schema
-  analogy:
+  analogy: # A 
     excel spreadsheet 
-  diagram:
+  diagram: # D
     screenshot
-  example:
+  example: # E
     simple spreadsheet about project management requirements
-  alt-def:
+  alt-def: # P: Plain-english
     data that all have the same format/fields you save in spreadsheets 
+  definition: # T: Technical definition
+    data that has a well defined schema
 
 schema: #TODO
   definition: 
@@ -366,3 +324,98 @@ dynamic document: #TODO
   alt-def:
     data that all have the same format/fields you save in spreadsheets 
 ```
+# Notes
+
+#### Structured data 
+
+- [TJSON](https://www.tjson.org/) 
+([blog post](https://tonyarcieri.com/introducing-tjson-a-stricter-typed-form-of-json)) can also be used if we just want to add strong types to our data. 
+Adding a simple `@context` header to the resource will then also make 
+it JSON-LD complaint, which is cool.
+
+#### Filtering / Querying
+
+- Do filtering/sorting from tables javascript side. This will reduce
+the complexity in our codebase and allow us to keep things simple.
+
+#### Explaining our idea
+
+- I guess we are kind of like a rapid software prototyping tool for
+developers and data analysts. The analyst can use our tool to define
+what data needs to be captured and how it should roughly be displayed
+before hard-coding the software.
+
+- I guess one could say we sit at the intersection of spreadsheets and
+full blown software. We could to some extent make it easier to program
+something "real" from our implementation.
+
+- think of it as npm for ui-elements (using semantic web technology
+to keep track of content, and its possible representations)
+
+#### Open Questions
+
+- How will we handle internationalisation (when displaying numbers,
+currency, dates, etc.)?
+
+# Pitching
+
+### LEAS
+
+#### L
+
+- eine Philosophie (Transparenz, Interoperabilität, Offenheit) von
+Open-Source Community und UNIX stark geprägt. Eine Design-Auge für
+einfache, minimalistische Lösungen.
+
+- Eine stark geprägte interesse an Modellierung, Systemstheorie,
+Softwareentwicklung. 
+
+
+#### E
+
+- damit der Nutzer nicht gezwungen ist ein neues Spreadsheet zu 
+öffnen, wenn er nur ein paar Daten in seinem Bericht einfügen
+möchte.
+
+#### A
+
+
+### SALE
+
+- I think a nice constraint would be to be able to show a screenshot
+video in less than a minute as the user builds a new "application"
+by importing a date from our version of "npm"
+
+# Useful reads
+
+##### Deployment options
+
+- coreos documentation for possible implemenation
+  - https://coreos.com/fleet/docs/latest/deployment-and-configuration.html
+  - https://coreos.com/docs/launching-containers/launching/getting-started-with-systemd
+  - https://coreos.com/fleet/docs/latest/launching-containers-fleet.html
+  - https://coreos.com/fleet/docs/latest/unit-files-and-scheduling.html
+  - https://coreos.com/blog/coreos-clustering-with-vagrant/
+  - https://coreos.com/os/docs/latest/booting-on-vagrant.html
+
+##### Miscellaneous
+
+- [schema/vocabulary search engine](http://metadataregistry.org) works
+quite well
+  - links to further explore: 
+     - https://www.w3.org/TR/dwbp/#basicExample
+     - https://www.w3.org/TR/2015/REC-tabular-data-model-20151217
+
+- YANG 1.1 data modelling language
+
+- aosa-v1 Riak and Erlang/OTP chapter
+
+- 500L web spreadsheet for good frameworks we could use
+
+- Microsoft Concept Graph
+
+- Localisation of numbers?
+
+- [Django SQL Explorer](http://github.com/groveco/django-sql-explorer)
+
+
