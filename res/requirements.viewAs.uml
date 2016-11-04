@@ -1,0 +1,17 @@
+@startuml
+
+package "Stakeholder Requirements" {
+  rectangle "<b>Bedienbarkeit während</b>" as Bedienbarkeit <<usability>>
+}
+package "System Requirements" {
+  {{#.}}
+  rectangle "<b>{{requirement.label}}</b>" as {{requirement.id}} <<{{requirement.type}}>>
+  {{/.}}
+}
+package Ziele {
+  rectangle "<b>foo</b>"
+}
+
+Radio .up.> Bedienbarkeit : <<deriveReqt>>
+
+@enduml

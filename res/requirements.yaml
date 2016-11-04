@@ -1,0 +1,110 @@
+requirement:
+  id: REQ01
+  type: 09a-functional
+  label: query-functionality
+  description: |
+    The user *can* easily query a resource-collection 
+  use-case:
+  rationale:
+    Our system would be of limited use without this functionality.
+  originator: [STK01]  
+  solutions:
+    - id: REQ01-SOL01
+      description: |
+        We should be able to query yaml documents on the command line
+        using SPARQL syntax like this:
+        <code>
+        $ cat journal.yaml | yass -select $start_time, $end_time \
+          | yass -select *, $work_duration AS ($end_time - $start_time)
+        </code>
+  fit-criterion:
+  customer-satisfaction:
+  customer-disatisfaction:
+  priority:
+  conflicts:
+---
+requirement:
+  id: REQ02
+  type: 11-usability
+  label: ui-modes
+  description: |
+    The web UI should be seperated into distinct modes. This should
+    provide a sort of "functional namespace" similar to vim modes.
+  use-case:
+  rationale:
+    This will give the user a better "overview" of the functionality of
+    the app.
+  originator: [STK01]  
+  solutions:
+    - id: REQ02-SOL01
+      description: |
+        have 3 different modes: Edit mode, Explorer mode, Evaluator mode
+  fit-criterion:
+  customer-satisfaction:
+  customer-disatisfaction:
+  priority:
+  conflicts:
+---
+requirement:
+  id: REQ03
+  type: 10-look-and-feel
+  label: context-suitable
+  description: |
+    The user should always be able to interact with a "context-suitable"
+    interface.
+  use-case:
+  rationale:
+    This will allow the user to be more efficient while using our tool.
+  originator: [STK01]  
+  solutions:
+  fit-criterion:
+  customer-satisfaction:
+  customer-disatisfaction:
+  priority:
+  conflicts:
+---
+requirement:
+  id: REQ04
+  type: 11-usability
+  label: easy-discovery
+  description: |
+    The user should be able to easily discover where a 
+    resource-collection is located.
+  use-case:
+  rationale:
+    Resource-collection should be easy to find.
+  originator: [STK01]  
+  solutions:
+    - id: REQ04-SOL01
+      description: |
+        A clean URI structure will allow the user to navigate and browse
+        through multiple resource-collections. An example could look
+        like this: `http://cip.li/yass/Diary`
+  fit-criterion:
+  customer-satisfaction:
+  customer-disatisfaction:
+  priority:
+  conflicts:
+---
+requirement:
+  id: REQ05
+  type: 11-usability
+  label: direct-edit
+  description: |
+    A power user should be able to directly edit a resource-collection.
+  use-case:
+  rationale:
+    We want to lower the barrier to entry as much as possible.
+  originator: [STK01, STK02, STK03]  
+  solutions:
+    - id: REQ05-SOL01
+      description: |
+        The user should be able sshfs mount the server directory so that 
+        he/she canedit the `.yaml` files directly. The server can then 
+        deal with the complexity of mounting the underlying persitence 
+        layer (be it a database or simply ipfs) via FUSE.
+  fit-criterion:
+  customer-satisfaction:
+  customer-disatisfaction:
+  priority:
+  conflicts:

@@ -1,0 +1,19 @@
+@startuml
+
+package "Stakeholder Requirements" {
+  rectangle "<b>Bedienbarkeit während</b>" as Bedienbarkeit <<usability>>
+}
+package "System Requirements" {
+  rectangle "<b>query-functionality</b>" as REQ01 <<09a-functional>>
+  rectangle "<b>ui-modes</b>" as REQ02 <<11-usability>>
+  rectangle "<b>context-suitable</b>" as REQ03 <<10-look-and-feel>>
+  rectangle "<b>easy-discovery</b>" as REQ04 <<11-usability>>
+  rectangle "<b>direct-edit</b>" as REQ05 <<11-usability>>
+}
+package Ziele {
+  rectangle "<b>foo</b>"
+}
+
+Radio .up.> Bedienbarkeit : <<deriveReqt>>
+
+@enduml
