@@ -4,6 +4,7 @@
 
 ## State the Problem
 
+
 ```yaml
 id: PRB01
 text:
@@ -42,10 +43,12 @@ easily and intuitively *CRUD* structured data in plain text.
 
 The User wants to track completion on a project they are working on.
 She opens a word document and types in her prose. The computer
-recognises her intention and imports the structured data she needs
-with the correct schema. The computer than visually presents the data
-to her in an optimal way, allowing her to seemlessly understand the
+recognises her intention and imports the structured data she needs with the correct schema. The computer than visually presents the data to her in an optimal way, allowing her to seemlessly understand the
 data.
+
+### Worst solution
+
+TODO
 
 
 **Assumption**
@@ -188,7 +191,7 @@ description: |
   The user *can* easily query a resource-collection 
 use-case:
 rationale:
-  Our system would be of limited use without they functionality.
+  Our system would be of limited use without this functionality.
 originator: [STK01]  
 solutions:
   - id: REQ01-SOL01
@@ -338,6 +341,41 @@ it JSON-LD complaint, which is cool.
 - Do filtering/sorting from tables javascript side. This will reduce
 the complexity in our codebase and allow us to keep things simple.
 
+#### Including a component
+
+Possible syntax could look something like this:
+
+\```component:requirement.viewAs.uml
+
+"@include": "http://github.com/sdaros/requirements-viewAs-plantuml"
+
+\```
+
+#### The Smallest-Liberal Core
+
+```
+          Model              Controller               View
+     _______|_______    _________|_________   __________|__________
+    |               |  |                   | |                     |
+    v               v  v                   v v                     v
+cat requirements.yaml | js-yaml | mustache - requirements.viewAs.uml
+
+```
+
+#### Building a View
+
+We can use a, more or less, standard naming convention to specify
+views for specific concepts. Here we are dealing with a .plantuml
+file that is a mustache template.
+```
+  concept
+     |   represented
+     |         |    in
+     |         |     |
+     v         v     v
+requirements.viewAs.uml
+```
+
 #### Explaining our idea
 
 - I guess we are kind of like a rapid software prototyping tool for
@@ -398,6 +436,13 @@ by importing a date from our version of "npm"
   - https://coreos.com/blog/coreos-clustering-with-vagrant/
   - https://coreos.com/os/docs/latest/booting-on-vagrant.html
 
+##### Research
+
+- Keywords: [Hypermedia, "Hypermedia Engineering"]
+- germán2000towards.pdf, ross1996design.pdf
+- Ch. 7 von Handbuch der Software-Architektur (Entwurf 
+serviceorientierter Architekturen)
+
 ##### Miscellaneous
 
 - [schema/vocabulary search engine](http://metadataregistry.org) works
@@ -414,8 +459,8 @@ quite well
 
 - Microsoft Concept Graph
 
-- Localisation of numbers?
+- [JSON Schema Validator](https://github.com/epoberezkin/ajv)
 
 - [Django SQL Explorer](http://github.com/groveco/django-sql-explorer)
 
-
+- CMS Eklärung
