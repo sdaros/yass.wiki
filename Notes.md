@@ -291,41 +291,88 @@ conflicts:
 
 ```yaml
 # using ADEPT methodology
-structured data:
-  analogy: # A 
-    excel spreadsheet 
-  diagram: # D
-    screenshot
-  example: # E
-    simple spreadsheet about project management requirements
-  alt-def: # P: Plain-english
-    data that all have the same format/fields you save in spreadsheets 
-  definition: # T: Technical definition
-    data that has a well defined schema
+term:
+  structured data:
+    analogy: # A 
+      excel spreadsheet 
+    diagram: # D
+      screenshot
+    example: # E
+      simple spreadsheet about project management requirements
+    alt-def: # P: Plain-english
+      data that all have the same format/fields you save in 
+      spreadsheets 
+    definition: # T: Technical definition
+      data that have a well defined schema.
+---
+term:
+  semi-structured data:
+    analogy:
+      excel spreadsheet 
+    diagram:
+    example:
+      simple spreadsheet 
+    alt-def: # P: Plain-english
+      data whose fields are not necessarily well defined
+    definition: # T: Technical definition
+      data that do not have a well defined schema
+---
+term:
+  schema: #TODO
+    definition: 
+      a formal descriptions of the structure (semantics) of data.
+    analogy:
+      table in a relational database.
+    diagram:
+    example:
+      a unix timestamp is a uint64
+    alt-def: >
+      A schema defines what your data should look like. It tells you
+      what columns to put into your spreadsheet.
+---
+term:
+  dynamic document: #TODO
+    definition: 
+      data that has a well defined schema
+    analogy:
+      excel spreadsheet 
+    diagram:
+      screenshot
+    example:
+      simple spreadsheet about project management requirements
+    alt-def:
+      data that all have the same format/fields you save in spreadsheets 
+---
+term:
+  concept:
+    definition: 
+      our mental representation of a category (class of objects).
+    see-also:
+      - resources (as used in a RDF domain)
+    analogy:
+    diagram:
+    example:
+      Is this chair safe to sit on?
+    alt-def: >
+      Our concepts embody our knowledge of the world. They tell us
+      what things there are and what properties and relationships
+      they have. A concept is usually not associated with a well 
+      defined schema, since it is subjective, goal oriented and,
+      therefore, incomplete.
+---
+term:
+  mental representation:
+    definition: 
+      A mental model
+    translation:
+      "@de": >
+        Denkmodell: gedanklich konzipiertes Modell der Funktion oder
+        Struktur von etwas, hypothetischer Entwurf
+---
+term:
+  category:
+    see-also: class (as used in a object-oriented domain)
 
-schema: #TODO
-  definition: 
-    data that has a well defined schema
-  analogy:
-    excel spreadsheet 
-  diagram:
-    screenshot
-  example:
-    simple spreadsheet about project management requirements
-  alt-def:
-    data that all have the same format/fields you save in spreadsheets 
-
-dynamic document: #TODO
-  definition: 
-    data that has a well defined schema
-  analogy:
-    excel spreadsheet 
-  diagram:
-    screenshot
-  example:
-    simple spreadsheet about project management requirements
-  alt-def:
-    data that all have the same format/fields you save in spreadsheets 
 ```
 # Notes
 
@@ -375,6 +422,11 @@ file that is a mustache template.
      v         v     v
 requirements.viewAs.uml
 ```
+- it also seems to be the case that pandoc markdown supports fenced
+code blocks, within which, one can define classes. You can then create
+filters do something based on the class type. There is already a
+filter for pandoc to convert plantuml code blocks into embessed .svg
+images.
 
 #### Explaining our idea
 
