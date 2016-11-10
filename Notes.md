@@ -1,6 +1,6 @@
 # NEXT:
 
-- 
+-
 
 ## State the Problem
 
@@ -43,7 +43,9 @@ easily and intuitively *CRUD* structured data in plain text.
 
 The User wants to track completion on a project they are working on.
 She opens a word document and types in her prose. The computer
-recognises her intention and imports the structured data she needs with the correct schema. The computer than visually presents the data to her in an optimal way, allowing her to seemlessly understand the
+recognises her intention and imports the structured data she needs 
+with the correct schema. The computer than visually presents the data
+to her in an optimal way, allowing her to seemlessly understand the
 data.
 
 ### Worst solution
@@ -301,9 +303,9 @@ term:
       simple spreadsheet about project management requirements
     alt-def: # P: Plain-english
       data that all have the same format/fields you save in 
-      spreadsheets 
+      spreadsheets or in a relational database.
     definition: # T: Technical definition
-      data that have a well defined schema.
+      structured data refers to data that conforms to a fixed schema.
 ---
 term:
   semi-structured data:
@@ -318,9 +320,10 @@ term:
       data that do not have a well defined schema
 ---
 term:
-  schema: #TODO
+  schema:
     definition: 
-      a formal descriptions of the structure (semantics) of data.
+      a formal descriptions of the structure (semantics) of a data
+      model.
     analogy:
       table in a relational database.
     diagram:
@@ -330,6 +333,18 @@ term:
       A schema defines what your data should look like. It tells you
       what columns to put into your spreadsheet.
 ---
+term:
+  data:
+    definition: 
+      known facts that can be recorded and that have implicit meaning.
+    analogy:
+    diagram:
+    example:
+      Product name, product unit price
+    alt-def: >
+      Something that you want to record and keep track of.
+---
+
 term:
   dynamic document: #TODO
     definition: 
@@ -372,8 +387,58 @@ term:
 term:
   category:
     see-also: class (as used in a object-oriented domain)
+---
+term:
+  metadata:
+    definition:
+      structured information that describes, explains, locates or 
+      otherwise makes it easier to retrieve, use, or manage an
+      information resource.
+    example: |
+      Metadata is usually included for the following purposes:
+      - description
+      - administration
+      - legal requirements
+      - technical functionality
+      - use and usage
+      - preservation
+    alt-def:
+      data about data, for instance, the owner of a github repository,
+      the licence of the repository.
+---
+term:
+  descriptive metadata:
+    definition:
+    example:
+      title, description, tags, media-type
+    alt-def:
+      describes a resource for purposes such as discovery and
+      identification. It can include elements such as title, abstract,
+      author and keywords.
+---
+term:
+  structural metadata:
+    definition:
+    example:
+      The fact that an order "is associated with" 1..n Products. This
+      relationship could be embedded directly into the yaml object. 
+    alt-def:
+      indicates how compound objects are put together, for example,
+      how pages are ordered to form chapters.
+---
+term:
+  adminstrative metadata:
+    definition:
+    example:
+      the creator of the resource, last modification time, licensing
+      and access information.
+    alt-def:
+      Provides information to help manage a resource, such as when and
+      how it was created, and who can access it and other technical
+      information such as file type
 
 ```
+
 # Notes
 
 #### Structured data 
@@ -447,6 +512,36 @@ to keep track of content, and its possible representations)
 - How will we handle internationalisation (when displaying numbers,
 currency, dates, etc.)?
 
+- Is it possible to use pandoc as our Controller (locally) and parse 
+the current Markdown we are working with to an AST that only
+selectively updates the DOM when we change something?
+
+```
+  Model
+(Resource)
+(Concept)
+(Filehandle)
+Project.md
+|
+|           Model
+|       (filehandle)
+|----> Requirements.yaml
+        |
+        |                  View
+        |            (Representation)
+        |-- has_a --> ViewAs.PlantUML
+                      |
+                      |-- @type ---> image/svg
+                      |
+                      |-- is_rendered_by
+                      |      |
+                      |      --- with_param: Template ---> Controller
+                      |                                     (Logic)
+                      |                                        |
+                      |                                        |
+                      |<--------- @type: image/svg ------------
+
+```
 # Pitching
 
 ### LEAS
@@ -499,8 +594,7 @@ serviceorientierter Architekturen)
 
 - [schema/vocabulary search engine](http://metadataregistry.org) works
 quite well
-  - links to further explore: 
-     - https://www.w3.org/TR/dwbp/#basicExample
+  - links to further explore:
      - https://www.w3.org/TR/2015/REC-tabular-data-model-20151217
 
 - YANG 1.1 data modelling language
@@ -514,5 +608,17 @@ quite well
 - [JSON Schema Validator](https://github.com/epoberezkin/ajv)
 
 - [Django SQL Explorer](http://github.com/groveco/django-sql-explorer)
+
+- [Linked Open Vocabularies](http://lov.okfn.org/dataset/lov/) a
+better schema/vocabulary search engine (for usage frequency analysis)
+
+- [Categorisation of Metadata functionality](http://marciazeng.slis.kent.edu/metadatabasics/)
+
+- [Data on the Web Best Practices](https://www.w3.org/TR/dwbp)
+
+- [Useful Glossary](https://www.w3.org/TR/ld-glossary)
+
+- [Graphql](http://graphql.org/) is an interesting alternative to
+SPARQL as a potential query language.
 
 - CMS Eklärung
