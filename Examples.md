@@ -81,8 +81,8 @@ and contrast this model to the other examples that follow.
 # A Map belonging to the Justus Perthes Collection
 {
   "Map": {
-    "Title": "Flora Map of Africa and Australia"
-    "Author": "Hermann Berghaus"
+    "Title": "Flora Map of Africa and Australia",
+    "Author": "Hermann Berghaus",
     "Scale": "1 : 30 000 000"
   }
 }
@@ -110,7 +110,7 @@ parlance. RDF refers to each component in a *Triple* as
 this a bit better:
 
 ```json
-[
+{[
   # An RDF Graph (a set of Subject-->Predicate-->Object Triples)
   # Subject --> Predicate ---> Object/Value
   #   |             |                |
@@ -118,7 +118,7 @@ this a bit better:
   { "Map":     {"Title":    "Flora Map of Africa and Australia"} },
   { "Map":     {"Author":   "Hermann Berghaus"} },
   { "Map":     {"Scale":    "1 : 30 000 000"} }
-]
+]}
 ```
 
 TODO: Include picture of graph
@@ -131,8 +131,8 @@ make modelling RDF with JSON possible:
 {
   "@context": {
     "@id": "example.app/ns/map",
-    "@type": "@id"
-    "Title": "http://schema.org/Title"
+    "@type": "@id",
+    "Title": "http://schema.org/Title",
     "Author": "http://schame.org/Author"
   }
   "Title": "Flora Map of Africa and Australia",
@@ -145,7 +145,7 @@ make modelling RDF with JSON possible:
 Now from a relational context. Our Map would be a "Table" with 3
 columns.
 
-```
+```markdown
 # Map
 | Title | Author | Scale |
 |-------|--------|-------|
