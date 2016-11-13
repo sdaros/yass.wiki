@@ -568,7 +568,10 @@ möchte.
 ### SALE
 
 - I think a nice constraint would be to be able to show a screenshot
-video in less than a minute as the user builds a new "application"
+video in less than a minute as the user builds a new "application", by 
+first defining his data in .yaml and .xlsx (side by side) and then
+uploading that to a website. The uploaded file then gets converted
+into a web-app.
 by importing a date from our version of "npm"
 
 # Useful reads
