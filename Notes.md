@@ -1,6 +1,17 @@
 # NEXT:
 
--
+- Go through the [Pandoc Hackers](http://johnmacfarlane.net/BayHac2014)
+document and work in parallel with learnyouahaskell and the excercises
+[here](http://johnmacfarlane.net/BayHac2014/exercises.pdf)
+
+## Meta
+
+### Mission
+
+Our Mission is to help curve businesses' overreliance on spreadsheets
+for simple data modelling/management tasks. We believe we can contain
+"spreadsheet abuse" by allowing the user to easily transition easily
+their spreadsheet to a web-based app.
 
 ## State the Problem
 
@@ -455,7 +466,8 @@ the complexity in our codebase and allow us to keep things simple.
 
 #### Including a component
 
-Possible syntax could look something like this:
+Possible syntax could look something like this (inspired by
+pandoc filter syntax):
 
 \```component:requirement.viewAs.uml
 
@@ -499,6 +511,23 @@ images.
 developers and data analysts. The analyst can use our tool to define
 what data needs to be captured and how it should roughly be displayed
 before hard-coding the software.
+ - words: [CMS, Wissensdatenbank, "Kollaboration-Tool", Spreadsheet,
+ Intranet]
+
+ ```{.yaml}
+ # ADEPT Methodology
+analogy: Think of marrying Excel with Wordpress.
+diagram: |
+  TODO: we need to find a really common usecase for using an Excel
+  spreadsheet. Then a common use case for wanting to present that
+  online. 
+example: |
+  TODO: see diagram. Although it would be best to customise it based
+  on the audience you are speaking with.
+plain: |
+  Help domain-experts that have been modelling their data ad-hoc in 
+  an excel spreadsheet to make the transition to a web-based app.
+ ```
 
 - I guess one could say we sit at the intersection of spreadsheets and
 full blown software. We could to some extent make it easier to program
@@ -507,7 +536,24 @@ something "real" from our implementation.
 - think of it as npm for ui-elements (using semantic web technology
 to keep track of content, and its possible representations)
 
+#### Leveraging Pandoc
+
+We can use Pandoc's filters to our advantage. Using these filters we
+can simply convert, for example, Yaml code blocks or plantuml code
+blocks into a suitable representation inside the outputted HTML 
+document.
+
+The user would see a vertically split screen with the plain text on
+the left pane and the rendered text on the right pane. While the user
+is typing text in the left pane, the right pane is **not** updating.
+When the user stops typing (after a short delay) the right pane is
+updated. This happens server-side with pandoc. The idea is that the
+server somehow knows where the cursor of the client is within the
+text document and selectively updates that part of the abstract-syntax
+tree and sends the rendered version back to the client.
+
 #### Open Questions
+
 
 - How will we handle internationalisation (when displaying numbers,
 currency, dates, etc.)?
@@ -623,5 +669,8 @@ better schema/vocabulary search engine (for usage frequency analysis)
 
 - [Graphql](http://graphql.org/) is an interesting alternative to
 SPARQL as a potential query language.
+
+- [Example](http://stackoverflow.com/questions/21584396/pandoc-include-files-filter-in-haskell#22313904)
+for using codeblock classes in pandoc filters
 
 - CMS Eklärung

@@ -163,12 +163,40 @@ shortage of such tools:
  - [JSON Schema](http://json-schema.org)
  - [Hydra](http://hydra-cg.com)
 
-I'm a big YAML fan-boy, so I'll arbitrarily choose RAML. let's start
-building!
+I'm a big YAML fan-boy, so I'll arbitrarily choose RAML to start off
+with, then we can compare it with Swagger and Hydra.
+
+The RAML documentation is very good and their 
+[200 Tutorial](http://raml.org/developers/raml-200-tutorial) provides
+and excellent overview of the language. We will use the 
+[Schema feature](http://raml.org/developers/raml-200-tutorial#extract-schemas)
+of RAML to define our Map resource.
+
+```raml
+#%RAML 1.0
+title: Justus Perthes Collection API
+baseUri: http://perthes-api.com/{version}
+version: v1
+
+schema:
+  
+/maps:
+  get:
+    responses:
+      200:
+        body:
+          application/json:
+  post:
+```
 
 ### Building
 
+- Intro sentence
+- more
 
+For our use case of being able to create new maps.
+
+`
 ```
 # Justus Perthes Collection
 
