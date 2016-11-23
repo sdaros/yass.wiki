@@ -23,15 +23,15 @@ text:
   in a way that can be easily understood by, and shared with, others.
 alt-text:
   It is difficult to keep track of information to manage and support
-  processes that are ad-hoc, dynamic and complex. The difficulty of 
-  sharing this information, in a way that is easily accessible and 
-  understandable, increases exponentially with the number of 
+  processes that are ad-hoc, dynamic and complex. The difficulty of
+  sharing this information, in a way that is easily accessible and
+  understandable, increases exponentially with the number of
   participants involved.
 example:
   You want to share your requirements document with the project
   stakeholders. You E-Mail the document to your client and the
   attachment is too big for their mail server. You E-Mail the document
-  to your design agency and their version of Microsoft-Office for 
+  to your design agency and their version of Microsoft-Office for
   Mac OSX isn't compatible with your document.
 ```
 ## Identify Objectives
@@ -42,19 +42,19 @@ text:
   The solution should incorporate easily in users' existing workflow.
 alt-text:
 example:
-  If users just want to be able to make their spreadsheet files 
+  If users just want to be able to make their spreadsheet files
   self-descriptive, than let them do just that.
 ```
 ## Solution (System idea)
 
-Establish a *technique* and provide a *tool* to assist the user to 
+Establish a *technique* and provide a *tool* to assist the user to
 easily and intuitively *CRUD* structured data in plain text.
 
 ### Ideal solution
 
 The User wants to track completion on a project they are working on.
 She opens a word document and types in her prose. The computer
-recognises her intention and imports the structured data she needs 
+recognises her intention and imports the structured data she needs
 with the correct schema. The computer than visually presents the data
 to her in an optimal way, allowing her to seemlessly understand the
 data.
@@ -67,7 +67,7 @@ TODO
 **Assumption**
 
 - fixed-width terminal restriction
-- The team is geographically distributed, and operates within a 
+- The team is geographically distributed, and operates within a
 heterogenous software environment. If everyone is using Microsoft
 Windows and Word then the problem is probably a non-starter.
 - Best use case is to support ad-hoc processes whose data requirements
@@ -77,7 +77,7 @@ are uncertain and frequently changing.
 
 ```yaml
 id: STK01
-text: 
+text:
   Power-User
 concern:
   - efficiency
@@ -108,7 +108,7 @@ concern:
 ### Technique
 
 - The technique for CRUDing the structured data *should* not interfere
-with the user's editor's workflow. The editor can simply treat the 
+with the user's editor's workflow. The editor can simply treat the
 data as unstructured plain text.
 
 - The user *should* be able to CRUD the data in a fixed width terminal
@@ -121,7 +121,7 @@ interface for CRUD operations. The tool **must** default to showing
 \```yaml plaintext if it is operating in an environment that does not
 have a well defined context-suitable interface.
 
-- The tool we provide is **not** an editor. 
+- The tool we provide is **not** an editor.
 
 - The tool *should* not perform operations on the structured data.
 Filtering/Sorting is the job of client-side Javascript.
@@ -142,8 +142,8 @@ components of our system and how they interact with each other.
 A *model* can be conveyed, in its simpliest form, as a collection of
 *resources* in a self-descriptive yaml file. A resource can be
 formally defined in an external schema (such as http://schema.org/Map)
-or simply ad-hoc by the user. The mechanisms of how the model is 
-stored can be safely abstracted from the user (similar to how ORMs 
+or simply ad-hoc by the user. The mechanisms of how the model is
+stored can be safely abstracted from the user (similar to how ORMs
 in most popular Web-Frameworks function). The following example
 illustrates how this would look:
 
@@ -154,14 +154,14 @@ illustrates how this would look:
 #### Technique
 
 There are a few options available when determining which "technique"
-of inserting structured data in plain text is optimal. At first we 
+of inserting structured data in plain text is optimal. At first we
 have to decide which markup language to use. After that, we can decide
 how we insert the structured data in the plain text.
 
 | Markup Language | Pros | Cons |
 |-----------------|------|------|
 | XML       | all advantages of XML (namespacing, etc.) | One can't write XML by hand |
-| toml      | very simple | not really structured; relatively new| 
+| toml      | very simple | not really structured; relatively new|
 | yaml      | easy to read; easy to write; mature standard | can be confusing/complicated |
 | json      | very simple | not as easy to read/write as yaml; |
 
@@ -183,7 +183,7 @@ how we insert the structured data in the plain text.
 The tool focuses on simplifying CRUD operations for the user.
 
 The *C* stands for *Create/Insert* and it provides a context-suitable
-interface (that is, a *Context View*) which the user can use when 
+interface (that is, a *Context View*) which the user can use when
 creating new document-types or appending to an existing document set.
 
 The *R* stands for *Read/View* and it allows us to see the data.
@@ -192,7 +192,7 @@ The *R* stands for *Read/View* and it allows us to see the data.
 
 ##### Context-suitable interface (Context View)
 
-- HTML forms for the structured data when the user is viewing with a 
+- HTML forms for the structured data when the user is viewing with a
 web browser (with auto-completion features)
 
 ## Requirements
@@ -201,11 +201,11 @@ web browser (with auto-completion features)
 id: REQ01
 type: 09a-functional
 description: |
-  The user *can* easily query a resource-collection 
+  The user *can* easily query a resource-collection
 use-case:
 rationale:
   Our system would be of limited use without this functionality.
-originator: [STK01]  
+originator: [STK01]
 solutions:
   - id: REQ01-SOL01
     description: |
@@ -230,7 +230,7 @@ use-case:
 rationale:
   This will give the user a better "overview" of the functionality of
   the app.
-originator: [STK01]  
+originator: [STK01]
 solutions:
   - id: REQ02-SOL01
     description: |
@@ -249,7 +249,7 @@ description: |
 use-case:
 rationale:
   This will allow the user to be more efficient while using our tool.
-originator: [STK01]  
+originator: [STK01]
 solutions:
 fit-criterion:
 customer-satisfaction:
@@ -260,12 +260,12 @@ conflicts:
 id: REQ04
 type: 11-usability
 description: |
-  The user should be able to easily discover where a 
+  The user should be able to easily discover where a
   resource-collection is located.
 use-case:
 rationale:
   Resource-collection should be easy to find.
-originator: [STK01]  
+originator: [STK01]
 solutions:
   - id: REQ04-SOL01
     description: |
@@ -285,13 +285,13 @@ description: |
 use-case:
 rationale:
   We want to lower the barrier to entry as much as possible.
-originator: [STK01, STK02, STK03]  
+originator: [STK01, STK02, STK03]
 solutions:
   - id: REQ05-SOL01
     description: |
-      The user should be able sshfs mount the server directory so that 
-      he/she canedit the `.yaml` files directly. The server can then 
-      deal with the complexity of mounting the underlying persitence 
+      The user should be able sshfs mount the server directory so that
+      he/she canedit the `.yaml` files directly. The server can then
+      deal with the complexity of mounting the underlying persitence
       layer (be it a database or simply ipfs) via FUSE.
 fit-criterion:
 customer-satisfaction:
@@ -306,14 +306,14 @@ conflicts:
 # using ADEPT methodology
 term:
   structured data:
-    analogy: # A 
-      excel spreadsheet 
+    analogy: # A
+      excel spreadsheet
     diagram: # D
       screenshot
     example: # E
       simple spreadsheet about project management requirements
     alt-def: # P: Plain-english
-      data that all have the same format/fields you save in 
+      data that all have the same format/fields you save in
       spreadsheets or in a relational database.
     definition: # T: Technical definition
       structured data refers to data that conforms to a fixed schema.
@@ -321,10 +321,10 @@ term:
 term:
   semi-structured data:
     analogy:
-      excel spreadsheet 
+      excel spreadsheet
     diagram:
     example:
-      simple spreadsheet 
+      simple spreadsheet
     alt-def: # P: Plain-english
       data whose fields are not necessarily well defined
     definition: # T: Technical definition
@@ -332,7 +332,7 @@ term:
 ---
 term:
   schema:
-    definition: 
+    definition:
       a formal descriptions of the structure (semantics) of a data
       model.
     analogy:
@@ -346,7 +346,7 @@ term:
 ---
 term:
   data:
-    definition: 
+    definition:
       known facts that can be recorded and that have implicit meaning.
     analogy:
     diagram:
@@ -358,20 +358,20 @@ term:
 
 term:
   dynamic document: #TODO
-    definition: 
+    definition:
       data that has a well defined schema
     analogy:
-      excel spreadsheet 
+      excel spreadsheet
     diagram:
       screenshot
     example:
       simple spreadsheet about project management requirements
     alt-def:
-      data that all have the same format/fields you save in spreadsheets 
+      data that all have the same format/fields you save in spreadsheets
 ---
 term:
   concept:
-    definition: 
+    definition:
       our mental representation of a category (class of objects).
     see-also:
       - resources (as used in a RDF domain)
@@ -382,13 +382,13 @@ term:
     alt-def: >
       Our concepts embody our knowledge of the world. They tell us
       what things there are and what properties and relationships
-      they have. A concept is usually not associated with a well 
+      they have. A concept is usually not associated with a well
       defined schema, since it is subjective, goal oriented and,
       therefore, incomplete.
 ---
 term:
   mental representation:
-    definition: 
+    definition:
       A mental model
     translation:
       "@de": >
@@ -402,7 +402,7 @@ term:
 term:
   metadata:
     definition:
-      structured information that describes, explains, locates or 
+      structured information that describes, explains, locates or
       otherwise makes it easier to retrieve, use, or manage an
       information resource.
     example: |
@@ -432,7 +432,7 @@ term:
     definition:
     example:
       The fact that an order "is associated with" 1..n Products. This
-      relationship could be embedded directly into the yaml object. 
+      relationship could be embedded directly into the yaml object.
     alt-def:
       indicates how compound objects are put together, for example,
       how pages are ordered to form chapters.
@@ -452,11 +452,12 @@ term:
 
 # Notes
 
-#### Structured data 
+#### Structured data
 
-- [TJSON](https://www.tjson.org/) 
-([blog post](https://tonyarcieri.com/introducing-tjson-a-stricter-typed-form-of-json)) can also be used if we just want to add strong types to our data. 
-Adding a simple `@context` header to the resource will then also make 
+- [TJSON](https://www.tjson.org/)
+([blog post](https://tonyarcieri.com/introducing-tjson-a-stricter-typed-form-of-json)
+can also be used if we just want to add strong types to our data.
+Adding a simple `@context` header to the resource will then also make
 it JSON-LD complaint, which is cool.
 
 #### Filtering / Querying
@@ -520,12 +521,12 @@ analogy: Think of marrying Excel with Wordpress.
 diagram: |
   TODO: we need to find a really common usecase for using an Excel
   spreadsheet. Then a common use case for wanting to present that
-  online. 
+  online.
 example: |
   TODO: see diagram. Although it would be best to customise it based
   on the audience you are speaking with.
 plain: |
-  Help domain-experts that have been modelling their data ad-hoc in 
+  Help domain-experts that have been modelling their data ad-hoc in
   an excel spreadsheet to make the transition to a web-based app.
  ```
 
@@ -540,7 +541,7 @@ to keep track of content, and its possible representations)
 
 We can use Pandoc's filters to our advantage. Using these filters we
 can simply convert, for example, Yaml code blocks or plantuml code
-blocks into a suitable representation inside the outputted HTML 
+blocks into a suitable representation inside the outputted HTML
 document.
 
 The user would see a vertically split screen with the plain text on
@@ -552,13 +553,27 @@ server somehow knows where the cursor of the client is within the
 text document and selectively updates that part of the abstract-syntax
 tree and sends the rendered version back to the client.
 
+
+#### Leveraging Eve
+
+Eve also really embraces the philosophy of literate programming. In my
+opinion though, it doesn't go (yet) quite far enough. It does however
+provide very useful abstractions (actions, databases, transactions) to
+help one quickly develop useful applications. Eve's motto is: start
+with your application by defining your intention first, using markdown.
+Yass' motto is: start organically (with prose and/or data) and create
+an app around your data, only when you *actually* need it. 
+
+It would be interesting to have our ```yaml``` codeblocks as a macro
+for the Eve `commit` action for "records"
+
 #### Open Questions
 
 
 - How will we handle internationalisation (when displaying numbers,
 currency, dates, etc.)?
 
-- Is it possible to use pandoc as our Controller (locally) and parse 
+- Is it possible to use pandoc as our Controller (locally) and parse
 the current Markdown we are working with to an AST that only
 selectively updates the DOM when we change something?
 
@@ -599,12 +614,12 @@ Open-Source Community und UNIX stark geprägt. Eine Design-Auge für
 einfache, minimalistische Lösungen.
 
 - Eine stark geprägte interesse an Modellierung, Systemstheorie,
-Softwareentwicklung. 
+Softwareentwicklung.
 
 
 #### E
 
-- damit der Nutzer nicht gezwungen ist ein neues Spreadsheet zu 
+- damit der Nutzer nicht gezwungen ist ein neues Spreadsheet zu
 öffnen, wenn er nur ein paar Daten in seinem Bericht einfügen
 möchte.
 
@@ -614,7 +629,7 @@ möchte.
 ### SALE
 
 - I think a nice constraint would be to be able to show a screenshot
-video in less than a minute as the user builds a new "application", by 
+video in less than a minute as the user builds a new "application", by
 first defining his data in .yaml and .xlsx (side by side) and then
 uploading that to a website. The uploaded file then gets converted
 into a web-app.
@@ -636,7 +651,7 @@ by importing a date from our version of "npm"
 
 - Keywords: [Hypermedia, "Hypermedia Engineering"]
 - germán2000towards.pdf, ross1996design.pdf
-- Ch. 7 von Handbuch der Software-Architektur (Entwurf 
+- Ch. 7 von Handbuch der Software-Architektur (Entwurf
 serviceorientierter Architekturen)
 
 ##### Miscellaneous
@@ -671,6 +686,8 @@ better schema/vocabulary search engine (for usage frequency analysis)
 SPARQL as a potential query language.
 
 - [Example](http://stackoverflow.com/questions/21584396/pandoc-include-files-filter-in-haskell#22313904)
-for using codeblock classes in pandoc filters
+  for using codeblock classes in pandoc filters and from
+
+- [pandoc](http://pandoc.org/scripting.html)
 
 - CMS Eklärung
