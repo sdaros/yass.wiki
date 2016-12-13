@@ -138,7 +138,7 @@ are uncertain and frequently changing.
 ### BA01-MVC
 
 The  Model-View-Controller pattern provides a useful construct to use as our base architecture.
-![Base architecture: Model-View-Controller](https://github.com/sdaros/yass/wiki/res/ba01.png)
+![Base architecture diagramm: Model-View-Controller](https://github.com/sdaros/yass/wiki/res/ba01.png)
 
 #### Model
 
@@ -147,6 +147,10 @@ A *model* can be conveyed, in its simplest form, as a collection of *resources* 
 #### Controller
 
 The job of the controller in our system is handeled by the *Mapper*. 
+
+**Offene Frage**
+
+- How do you break down the component into a class or interface?
 
 ```yaml
 # Possible Mappers

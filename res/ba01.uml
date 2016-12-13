@@ -1,21 +1,27 @@
 @startuml
 
+
+allow_mixing
 skinparam packageStyle rect
 skinparam componentStyle uml2
 
-rectangle Model <<Pattern>> {
-  component Resource <<Collection>>
-  component Persistence
-  Resource -- Persistence
+package yass <<system>> {
+  package Model <<pattern>> {
+    object Resource
+    object Persistence
+    Resource -- Persistence
+  }
+  package Controller <<pattern>> {
+    object Mapper
+  }
+  package View <<pattern>> {
+    object Presentation 
+  }
+  Resource -up- Mapper
+  Mapper -down- Presentation
 }
-rectangle Controller <<Pattern>> {
-  component Mapper 
-}
-rectangle View <<Pattern>> {
-  component Presentation 
-}
-Resource -up- Mapper
-Mapper -down- Presentation
-Presentation --() CRUD
+actor User
+Presentation "**CRUD**" #-- User: ""
+
 
 @enduml
