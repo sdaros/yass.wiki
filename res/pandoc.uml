@@ -1,5 +1,8 @@
 @startuml
+allow_mixing
+skinparam packageStyle node
 
+package "__: Linux OS__" as os <<execution environment>> {
 object "pandoc: Mapper" as pandoc {
   from = "markdown"
   to = "html"
@@ -15,5 +18,8 @@ object "outputFile: Presentation" as Presentation {
 
 pandoc "**STDIN**" #-- Resource: ""
 pandoc "**STDOUT**" #-- Presentation: ""
+}
 
+actor User
+User "`vim output.html`" -left-# Presentation: ""
 @enduml
