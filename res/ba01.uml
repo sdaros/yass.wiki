@@ -1,7 +1,6 @@
 @startuml
-
-
 allow_mixing
+
 skinparam packageStyle rect
 skinparam componentStyle uml2
 

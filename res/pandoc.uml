@@ -1,0 +1,19 @@
+@startuml
+
+object "pandoc: Mapper" as pandoc {
+  from = "markdown"
+  to = "html"
+}
+
+object "inputFile: Resource" as Resource {
+  file = "input.md"
+}
+
+object "outputFile: Presentation" as Presentation {
+  file = "output.html"
+}
+
+pandoc "**STDIN**" #-- Resource: ""
+pandoc "**STDOUT**" #-- Presentation: ""
+
+@enduml

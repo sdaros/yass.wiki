@@ -160,7 +160,9 @@ id: MAPR01
 name: pandoc
 description:
   pandoc serves as an excellent mapper for plain documents.
+model:
 ```
+![pandoc](https://github.com/sdaros/yass/wiki/res/pandoc.png)
 
 ![Base architecture: Model-View-Controller](https://github.com/sdaros/yass/wiki/res/ba01.png)
 
