@@ -1,0 +1,21 @@
+@startuml
+
+skinparam packageStyle rect
+skinparam componentStyle uml2
+
+rectangle Model <<Pattern>> {
+  component Resource <<Collection>>
+  component Persistence
+  Resource -- Persistence
+}
+rectangle Controller <<Pattern>> {
+  component Mapper 
+}
+rectangle View <<Pattern>> {
+  component Presentation 
+}
+Resource -up- Mapper
+Mapper -down- Presentation
+Presentation --() CRUD
+
+@enduml

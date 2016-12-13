@@ -1,8 +1,11 @@
 # NEXT:
 
 - Go through the [Pandoc Hackers](http://johnmacfarlane.net/BayHac2014)
-document and work in parallel with learnyouahaskell and the excercises
-[here](http://johnmacfarlane.net/BayHac2014/exercises.pdf)
+  excersises [here](http://johnmacfarlane.net/BayHac2014/exercises.pdf)
+  to a get a feel for it. Use yesod with pandoc to define route names
+  that match markdown documents that will be rendered with pandoc.
+- write a pandoc extension to parse yaml into a recursive html table
+- print sysmod vorgehensmodel
 
 ## Meta
 
@@ -10,7 +13,7 @@ document and work in parallel with learnyouahaskell and the excercises
 
 Our Mission is to help curve businesses' overreliance on spreadsheets
 for simple data modelling/management tasks. We believe we can contain
-"spreadsheet abuse" by allowing the user to easily transition easily
+"spreadsheet abuse" by allowing the user to easily transition 
 their spreadsheet to a web-based app.
 
 ## State the Problem
@@ -44,36 +47,28 @@ alt-text:
 example:
   If users just want to be able to make their spreadsheet files
   self-descriptive, than let them do just that.
+---
+id: OBJ02
+text:
+  The solution should encourage tight feedback loops to the domain expert.
+alt-text:
+example:
+  Representations of data model should be easy to understand and manipulate by domain experts.
+---
+id: OBJ03
+text:
+  The solution should seek to fuse the different phases in the software development lifecycle together.
+alt-text:
+example:
+---
+id: OBJ04
+text:
+  The solution should be framework agnostic.
+alt-text:
+example:
+  Eve provides a good foundation for making this hapen. By defining common actions we can abstract away from the underlying framework.
 ```
-## Solution (System idea)
-
-Establish a *technique* and provide a *tool* to assist the user to
-easily and intuitively *CRUD* structured data in plain text.
-
-### Ideal solution
-
-The User wants to track completion on a project they are working on.
-She opens a word document and types in her prose. The computer
-recognises her intention and imports the structured data she needs
-with the correct schema. The computer than visually presents the data
-to her in an optimal way, allowing her to seemlessly understand the
-data.
-
-### Worst solution
-
-TODO
-
-
-**Assumption**
-
-- fixed-width terminal restriction
-- The team is geographically distributed, and operates within a
-heterogenous software environment. If everyone is using Microsoft
-Windows and Word then the problem is probably a non-starter.
-- Best use case is to support ad-hoc processes whose data requirements
-are uncertain and frequently changing.
-
-## Stakeholders
+## Identify Stakeholders
 
 ```yaml
 id: STK01
@@ -103,16 +98,76 @@ concern:
   - Transparency
 ```
 
-## Objectives
+## Solution (System idea)
+
+Help the user in transitioning from loosely coupled spreadsheet to a proper application.
+
+** Open Questions **
+
+- What do we mean here by "loosely coupled"?
+
+- What do we mean by "proper"?
+
+### Subsystem
+
+Establish a *technique* and provide a *tool* to assist the user to
+easily and intuitively *CRUD* structured data in plain text.
+
+### Ideal solution
+
+The User wants to track completion on a project they are working on. She opens a word document and types in her prose. The computer recognises her intention and imports the structured data she needs with the correct schema. The computer than visually presents the data to her in an optimal way, allowing her to seemlessly understand the data. 
+
+The system notifies her team members of the relevant data for them and presents in to them so that they can also manipulate if they choose.
+
+### Worst solution
+
+The user must first create a document and exactly select the "document type", before they themselves know what they want to do with the document. If they get this far, the system then forbids them to insert any sort of data if the user has not specified the schema before hand. Any deviations from the schema are strictly vorbidden. Inserting new data can be done using a proprietary markup language that is over-engineered. Sharing the document is not possible because the proprietary binary format is not supported by any programs or libraries. 
+
+**Assumption**
+
+- fixed-width terminal restriction
+- The team is geographically distributed, and operates within a
+heterogenous software environment. If everyone is using Microsoft
+Windows and Word then the problem is probably a non-starter.
+- Best use case is to support ad-hoc processes whose data requirements
+are uncertain and frequently changing.
+
+
+## Base-architectures
+
+### BA01-MVC
+
+The  Model-View-Controller pattern provides a useful construct to use as our base architecture.
+![Base architecture: Model-View-Controller](https://github.com/sdaros/yass/wiki/res/ba01.png)
+
+#### Model
+
+A *model* can be conveyed, in its simplest form, as a collection of *resources* in a self-descriptive yaml file. A resource can be formally defined in an external schema (such as http://schema.org/Map) or simply ad-hoc by the user. The mechanisms of how the model is stored (The "Persistence" component) can be safely abstracted from the user (similar to how ORMs in most popular Web-Frameworks function).
+
+#### Controller
+
+The job of the controller in our system is handeled by the *Mapper*. 
+
+```yaml
+# Possible Mappers
+"@context": {"@vocab": "http://schema.org"}
+---
+id: MAPR01
+name: pandoc
+description:
+  pandoc serves as an excellent mapper for plain documents.
+```
+
+![Base architecture: Model-View-Controller](https://github.com/sdaros/yass/wiki/res/ba01.png)
+
+#### View
+
 
 ### Technique
 
-- The technique for CRUDing the structured data *should* not interfere
-with the user's editor's workflow. The editor can simply treat the
-data as unstructured plain text.
+- The technique for CRUDing the structured data *should* not interfere with the user's editor's workflow. The editor can simply treat the data as unstructured plain text.
 
-- The user *should* be able to CRUD the data in a fixed width terminal
-(restriction).
+- The user *should* be able to CRUD the data in a fixed width terminal (restriction).
 
 ### Tool
 
@@ -128,8 +183,6 @@ Filtering/Sorting is the job of client-side Javascript.
 
 - The tool is **not** a spreadsheet.
 
-## Base-architectures
-
 ### Structural
 
 The  Model-View-Controller pattern is useful to help explain the
@@ -139,7 +192,7 @@ components of our system and how they interact with each other.
 
 #### Model
 
-A *model* can be conveyed, in its simpliest form, as a collection of
+A *model* can be conveyed, in its simplest form, as a collection of
 *resources* in a self-descriptive yaml file. A resource can be
 formally defined in an external schema (such as http://schema.org/Map)
 or simply ad-hoc by the user. The mechanisms of how the model is
@@ -189,6 +242,11 @@ creating new document-types or appending to an existing document set.
 The *R* stands for *Read/View* and it allows us to see the data.
 
 - possible autocompletion features (to help users insert RDF data)?
+
+#### Possible syntax
+
+COMMIT `requirements.yaml`
+
 
 ##### Context-suitable interface (Context View)
 
@@ -298,6 +356,19 @@ customer-satisfaction:
 customer-disatisfaction:
 priority:
 conflicts:
+---
+id: REQ06
+type: 09a-functional
+description: |
+  The user can easily manage multiple presentations for resources
+use-case:
+rationale:
+  We want to allow the user to present their model in the most suitable way for their use-case.
+originator: [STK01]
+fit-criterion:
+customer-satisfaction:
+customer-disatisfaction:
+priority:
 
 ```
 # Terminology
@@ -355,7 +426,6 @@ term:
     alt-def: >
       Something that you want to record and keep track of.
 ---
-
 term:
   dynamic document: #TODO
     definition:
@@ -447,7 +517,6 @@ term:
       Provides information to help manage a resource, such as when and
       how it was created, and who can access it and other technical
       information such as file type
-
 ```
 
 # Notes
@@ -465,12 +534,12 @@ it JSON-LD complaint, which is cool.
 - Do filtering/sorting from tables javascript side. This will reduce
 the complexity in our codebase and allow us to keep things simple.
 
-#### Including a component
+#### Including a component/app/concept
 
 Possible syntax could look something like this (inspired by
 pandoc filter syntax):
 
-\```component:requirement.viewAs.uml
+\```app:requirement.viewAs.uml
 
 "@include": "http://github.com/sdaros/requirements-viewAs-plantuml"
 
@@ -498,7 +567,7 @@ file that is a mustache template.
      |         |    in
      |         |     |
      v         v     v
-requirements.viewAs.uml
+requirement.viewAs.uml
 ```
 - it also seems to be the case that pandoc markdown supports fenced
 code blocks, within which, one can define classes. You can then create
@@ -572,6 +641,7 @@ for the Eve `commit` action for "records"
 
 - How will we handle internationalisation (when displaying numbers,
 currency, dates, etc.)?
+  - Well, we have data fields that have one single value but many different representations. An example of this would be a localised RFC-2289 Date. the Date field represents one (common) point in time. But, this point in time can be represented in many different ways, for instance as a unix epoc or as a RFC-2289 with different localization options for the day of the week and month. 
 
 - Is it possible to use pandoc as our Controller (locally) and parse
 the current Markdown we are working with to an AST that only
@@ -590,13 +660,13 @@ Project.md
         |
         |                  View
         |            (Representation)
-        |-- has_a --> ViewAs.PlantUML
+        |-- view-as --> PlantUML Diagramm
                       |
-                      |-- @type ---> image/svg
+                      |-- @type ---> text/plantuml
                       |
-                      |-- is_rendered_by
+                      |-- is_rendered_with
                       |      |
-                      |      --- with_param: Template ---> Controller
+                      |      --- Template --------------> Controller
                       |                                     (Logic)
                       |                                        |
                       |                                        |
@@ -607,7 +677,7 @@ Project.md
 
 ### LEAS
 
-#### L
+#### Liefern (Was habe ich?)
 
 - eine Philosophie (Transparenz, Interoperabilität, Offenheit) von
 Open-Source Community und UNIX stark geprägt. Eine Design-Auge für
@@ -617,14 +687,27 @@ einfache, minimalistische Lösungen.
 Softwareentwicklung.
 
 
-#### E
+#### Erzielen (Was bewirke ich?)
 
 - damit der Nutzer nicht gezwungen ist ein neues Spreadsheet zu
 öffnen, wenn er nur ein paar Daten in seinem Bericht einfügen
 möchte.
 
-#### A
+- damit der nutzer schnell ein App bauen kann um ihn bei der Datenerhebung zu helfen.
 
+- damit der nutzer bei neuen unbekannten Prozesse besser dokumentieren kann.
+
+#### Agieren (Was mache ich?)
+
+- Motto: Create your app around your data.
+
+- reduce spreadsheet abuse.
+
+#### S
+
+- The domain experts are already the experts, avoid inefficiencies and misunderstandings by providing those with a DIY attitude the tools to build out their apps around their data. 
+- abandon the idea of building apps that meet no ones needs.
+- reduce frusteration.
 
 ### SALE
 
@@ -691,3 +774,9 @@ SPARQL as a potential query language.
 - [pandoc](http://pandoc.org/scripting.html)
 
 - CMS Eklärung
+
+##### Competitors
+
+- [appsheet](https://www.appsheet.com)
+- SAP (although, not directly)
+
