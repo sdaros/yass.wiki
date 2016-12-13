@@ -153,18 +153,30 @@ The job of the controller in our system is handeled by the *Mapper*.
 - How do you break down the component into a class or interface?
 
 ```yaml
-# Possible Mappers
+# Architectural Recommendations
 "@context": {"@vocab": "http://schema.org"}
 ---
-id: MAPR01
+id: BA01S01
 name: pandoc
 description:
   pandoc serves as an excellent mapper for plain documents.
 model:
+  basic:
 ```
-![pandoc](https://github.com/sdaros/yass/wiki/res/pandoc.png)
-
-![Base architecture: Model-View-Controller](https://github.com/sdaros/yass/wiki/res/ba01.png)
+![pandoc (Basic)](https://github.com/sdaros/yass/wiki/res/pandoc-basic.png)
+```yaml
+  client-server:
+```
+![pandoc (Client-Server)](https://github.com/sdaros/yass/wiki/res/pandoc-clientServer.png)
+```
+---
+id: BA01S02
+name: browsix
+description:
+  browsix lets one run unix processes in the browser. This could help us when the client wants to use yass from a webbrowser in a client-server like fashion. See pandoc (intermediate). 
+model:
+```
+![browsix](https://github.com/sdaros/yass/wikie/res/browsix.png)
 
 #### View
 
