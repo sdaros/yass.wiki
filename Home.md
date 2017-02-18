@@ -1,1 +1,1 @@
-My project specific [notes](notes)
+My project specific [notes](notes.org)
